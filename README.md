@@ -13,6 +13,10 @@ on how to do that, including how to develop and test locally and the versioning 
 
 ## Release Notes
 
+### 11.4.0
+*Released*: TBD
+- Add `@labkey/eslint-config` to list of packages where versions can be purged via `PurgeNpmAlphaVersions`.
+
 ### 11.3.0
 *Released*: 23 November 2026
 (Earliest compatible LabKey version: 26.7.0)

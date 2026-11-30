@@ -42,6 +42,7 @@ abstract class PurgeNpmAlphaVersions extends PurgeNpmVersions
             '@labkey/build',
             '@labkey/components',
             '@labkey/ehr',
+            '@labkey/eslint-config',
             '@labkey/premium',
             '@labkey/test',
             '@labkey/themes'
