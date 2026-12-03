@@ -14,7 +14,8 @@ on how to do that, including how to develop and test locally and the versioning 
 ## Release Notes
 
 ### 11.4.0
-*Released*: TBD
+*Released*: 3 December 2026
+(Earliest compatible LabKey version: 26.7.0)
 - Add `@labkey/eslint-config` to list of packages where versions can be purged via `PurgeNpmAlphaVersions`.
 - Package each module's XMLBeans classes in an `xbJar` and depend on that jar, so IntelliJ resolves them; requires the matching `api` and `flow` build changes
 
