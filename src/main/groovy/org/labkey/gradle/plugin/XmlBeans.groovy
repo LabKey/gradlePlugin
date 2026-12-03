@@ -19,6 +19,7 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.file.DeleteSpec
 import org.gradle.api.tasks.Delete
+import org.gradle.api.tasks.bundling.Jar
 import org.labkey.gradle.task.SchemaCompile
 import org.labkey.gradle.util.BuildUtils
 import org.labkey.gradle.util.GroupNames
@@ -30,6 +31,7 @@ class XmlBeans implements Plugin<Project>
 {
     public static final String SCHEMAS_DIR = "schemas" // the directory containing the schemas to be compiled
     public static final String CLASS_DIR = "xb" // the name of the directory in build or build/gensrc for the source and class files
+    public static final String JAR_TASK_NAME = "xbJar"
 
     @Override
     void apply(Project project)
@@ -83,6 +85,17 @@ class XmlBeans implements Plugin<Project>
                 {
                     task.dependsOn(project.project(apiProjectPath).tasks.jar)
                 }
+        }
+
+        // IntelliJ ignores class directories under the excluded build directory, so it needs these classes as a jar
+        project.tasks.register(JAR_TASK_NAME, Jar) {
+            Jar jar ->
+                jar.group = GroupNames.XML_SCHEMA
+                jar.description = "produce jar file of the classes compiled from xsd files"
+                jar.from project.tasks.named('schemasCompile', SchemaCompile).flatMap { it.classesDir }
+                jar.archiveBaseName.set("${project.name}_xb")
+                jar.destinationDirectory.set(project.layout.buildDirectory.dir("xb-jar"))
+                jar.outputs.cacheIf({true})
         }
 
         project.tasks.register("cleanSchemasCompile", Delete) {

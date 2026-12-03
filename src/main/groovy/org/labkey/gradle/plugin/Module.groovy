@@ -65,7 +65,7 @@ class Module implements Plugin<Project> {
                     }
 
                     if (XmlBeans.isApplicable(project))
-                        implementation project.tasks.schemasCompile.outputs.files
+                        implementation project.files(project.tasks.named(XmlBeans.JAR_TASK_NAME))
                     if (Api.isApplicable(project))
                         implementation project.sourceSets.api.output // Not the apiJar file, which IntelliJ imports as a library instead of linking the api module
                 }

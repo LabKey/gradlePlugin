@@ -122,7 +122,8 @@ class JavaModule implements Plugin<Project>
         project.sourceSets {
             main {
                 java {
-                    srcDirs = XmlBeans.isApplicable(project) ? ['src', BuildUtils.getBuildDirFile(project, XmlBeans.CLASS_DIR).getPath()] : ['src']
+                    // Not the XMLBeans class dir: IntelliJ would mark it a source folder and ignore its .class files
+                    srcDirs = ['src']
                 }
             }
         }
